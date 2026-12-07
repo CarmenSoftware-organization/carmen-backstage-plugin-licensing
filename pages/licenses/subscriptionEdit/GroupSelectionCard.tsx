@@ -1,16 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import licenseFeatureGroupService from '../../../services/licenseFeatureGroupService';
-import subscriptionService from '../../../services/subscriptionService';
-import type { LicenseFeatureGroup, LicenseFeature } from '../../../types';
-import { getErrorDetail, devLog } from '../../../utils/errorParser';
-import { useI18n } from '../../../hooks/useI18n';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../components/FetchErrorState';
+import subscriptionService from '../../../../../services/subscriptionService';
+import type { LicenseFeatureGroup, LicenseFeature } from '../../../../../types';
+import { getErrorDetail, devLog } from '../../../../../utils/errorParser';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { Button } from '../../../../../components/ui/button';
+import { Badge } from '../../../../../components/ui/badge';
+import { Skeleton } from '../../../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../../../components/FetchErrorState';
 import { ChevronRight, ChevronDown, ExternalLink, X } from 'lucide-react';
-import { fetchAllPages, type PagedResponse } from '../../../utils/fetchAllPages';
+import { fetchAllPages, type PagedResponse } from '../../../../../utils/fetchAllPages';
 
 export interface GroupSelectionCardProps {
   /** กลุ่มที่ใบนี้เลือกไว้ — id ล้วน */

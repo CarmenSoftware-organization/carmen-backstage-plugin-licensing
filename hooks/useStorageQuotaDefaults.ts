@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import backstageConfigService from '../services/backstageConfigService';
-import { devLog } from '../utils/errorParser';
-import type { StorageQuotaConfig } from '../types';
+import { useAuth } from '../../../context/AuthContext';
+import backstageConfigService from '../../../services/backstageConfigService';
+import { devLog } from '../../../utils/errorParser';
+import type { StorageQuotaConfig } from '../../../types';
 
 /**
  * ค่า default สดของโควตา storage จาก config `storage_quota` (ไบต์)

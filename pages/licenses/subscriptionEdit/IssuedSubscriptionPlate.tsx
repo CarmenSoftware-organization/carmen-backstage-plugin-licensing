@@ -1,10 +1,10 @@
 import { FileText } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Card } from '../../../components/ui/card';
-import { cn } from '../../../lib/utils';
-import { useI18n } from '../../../hooks/useI18n';
-import type { TFunction, TKey } from '../../../i18n/types';
-import type { SubscriptionState, SubscriptionStatus } from '../../../types';
+import { Badge } from '../../../../../components/ui/badge';
+import { Card } from '../../../../../components/ui/card';
+import { cn } from '../../../../../lib/utils';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { TFunction, TKey } from '../../../../../i18n/types';
+import type { SubscriptionState, SubscriptionStatus } from '../../../../../types';
 import { IdentityRow, TermRail } from '../plate/plateParts';
 import { termLabel } from '../subscriptionCreate/SubscriptionDraftPlate';
 import { contractTerm } from '../subscriptionCreate/subscriptionTerm';

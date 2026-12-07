@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { AlertTriangle, ChevronDown, ChevronRight, ChevronsDownUp, ChevronsUpDown, Search, X } from 'lucide-react';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Badge } from '../../../components/ui/badge';
-import { EmptyState } from '../../../components/EmptyState';
-import { AllocationTicks } from '../../clusterAdmin/AllocationTicks';
-import { HIT_SLOP_44 } from '../../../lib/hitSlop';
-import { cn } from '../../../lib/utils';
-import { useI18n } from '../../../hooks/useI18n';
-import type { LicenseFeature } from '../../../types';
+import { Button } from '../../../../../components/ui/button';
+import { Input } from '../../../../../components/ui/input';
+import { Badge } from '../../../../../components/ui/badge';
+import { EmptyState } from '../../../../../components/EmptyState';
+import { AllocationTicks } from '../../../../../shared/tenancy/clusterAdmin/AllocationTicks';
+import { HIT_SLOP_44 } from '../../../../../lib/hitSlop';
+import { cn } from '../../../../../lib/utils';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { LicenseFeature } from '../../../../../types';
 import {
   filterGroups,
   groupCatalog,

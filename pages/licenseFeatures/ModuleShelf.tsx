@@ -1,12 +1,12 @@
 import React from 'react';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import { Card, CardContent } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { FeatureStateToggle } from '../../components/FeatureStateToggle';
-import type { FeatureState } from '../../constants/featureFlags';
-import type { LicenseFeatureAdminRow } from '../../types';
-import type { TKey } from '../../i18n/types';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import { Card, CardContent } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { FeatureStateToggle } from '../../../../components/FeatureStateToggle';
+import type { FeatureState } from '../../../../constants/featureFlags';
+import type { LicenseFeatureAdminRow } from '../../../../types';
+import type { TKey } from '../../../../i18n/types';
 
 export interface ModuleGroup {
   /** ส่วนหน้าของคีย์ก่อนจุดแรก เช่น `configuration` */

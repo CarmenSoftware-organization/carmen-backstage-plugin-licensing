@@ -1,13 +1,13 @@
 import { useCallback } from 'react';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { ReadOnlyField } from '../../../components/ReadOnlyField';
-import { useI18n } from '../../../hooks/useI18n';
-import type { TKey } from '../../../i18n/types';
-import type { SubscriptionStatus } from '../../../types';
-import { useFeature } from '../../../hooks/useFeature';
+import { Input } from '../../../../../components/ui/input';
+import { Label } from '../../../../../components/ui/label';
+import { Badge } from '../../../../../components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
+import { ReadOnlyField } from '../../../../../components/ReadOnlyField';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { TKey } from '../../../../../i18n/types';
+import type { SubscriptionStatus } from '../../../../../types';
+import { useFeature } from '../../../../../hooks/useFeature';
 
 export interface SubscriptionFormData {
   cluster_id: string;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
 import licenseFeatureGroupService from '../services/licenseFeatureGroupService';
 import { FeatureSelectionCard } from './licenses/subscriptionEdit/FeatureSelectionCard';
 import { GroupCompositionPanel } from './licenses/GroupCompositionPanel';
@@ -10,29 +10,29 @@ import {
   selectedChildCount,
   selectedModuleCount,
 } from './licenses/subscriptionEdit/featureSelection';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Textarea } from '../components/ui/textarea';
-import { Badge } from '../components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
-import { EmptyState } from '../components/EmptyState';
-import { ReadOnlyField } from '../components/ReadOnlyField';
-import { Skeleton } from '../components/ui/skeleton';
-import { useGlobalShortcuts } from '../components/KeyboardShortcuts';
-import { useUnsavedChanges } from '../hooks/useUnsavedChanges';
+import { Button } from '../../../components/ui/button';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { Textarea } from '../../../components/ui/textarea';
+import { Badge } from '../../../components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import { EmptyState } from '../../../components/EmptyState';
+import { ReadOnlyField } from '../../../components/ReadOnlyField';
+import { Skeleton } from '../../../components/ui/skeleton';
+import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
 import { useFeatureCatalog } from '../hooks/useFeatureCatalog';
-import { useAuth } from '../context/AuthContext';
-import { useI18n } from '../hooks/useI18n';
-import { cn } from '../lib/utils';
-import { validateField } from '../utils/validation';
-import { parseApiError, isNotFoundError, devLog } from '../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../utils/docVersion';
+import { useAuth } from '../../../context/AuthContext';
+import { useI18n } from '../../../hooks/useI18n';
+import { cn } from '../../../lib/utils';
+import { validateField } from '../../../utils/validation';
+import { parseApiError, isNotFoundError, devLog } from '../../../utils/errorParser';
+import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
 import { Save, Loader2, ArrowLeft, SearchX, Info, X } from 'lucide-react';
 import { toast } from 'sonner';
-import type { LicenseFeatureGroup, LicenseFeatureGroupKind } from '../types';
-import { fetchAllPages, type PagedResponse } from '../utils/fetchAllPages';
+import type { LicenseFeatureGroup, LicenseFeatureGroupKind } from '../../../types';
+import { fetchAllPages, type PagedResponse } from '../../../utils/fetchAllPages';
 
 interface LicenseFeatureGroupFormData {
   code: string;

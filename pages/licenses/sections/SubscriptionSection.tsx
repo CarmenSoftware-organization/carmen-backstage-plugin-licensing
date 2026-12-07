@@ -1,20 +1,20 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CreditCard, Plus, RefreshCw } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { EmptyState } from '../../../components/EmptyState';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { LicenseCoverageBar } from '../LicenseCoverageBar';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
+import { EmptyState } from '../../../../../components/EmptyState';
+import { TableSkeleton } from '../../../../../components/TableSkeleton';
+import { AuditMeta } from '../../../../../components/AuditMeta';
+import { LicenseCoverageBar } from '../../../../../shared/tenancy/licenses/LicenseCoverageBar';
 import { isExpiringSoon } from '../../../utils/subscriptionState';
-import { latestActor } from '../../../utils/audit';
-import { fmtDate, daysLeft, coverageWindow } from '../licenseDates';
-import { useI18n } from '../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../context/ExpiryThresholdContext';
-import type { TKey } from '../../../i18n/types';
-import type { Subscription, SubscriptionState } from '../../../types';
+import { latestActor } from '../../../../../utils/audit';
+import { fmtDate, daysLeft, coverageWindow } from '../../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
+import type { TKey } from '../../../../../i18n/types';
+import type { Subscription, SubscriptionState } from '../../../../../types';
 
 export interface SubscriptionSectionProps {
   clusterId: string;

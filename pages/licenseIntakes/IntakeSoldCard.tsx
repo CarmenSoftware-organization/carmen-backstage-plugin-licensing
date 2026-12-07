@@ -1,17 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../components/ui/card';
-import Can from '../../components/Can';
-import { useI18n } from '../../hooks/useI18n';
-import type { LicenseIntakeDetail, LicenseIntakeGroup } from '../../types';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
+import Can from '../../../../components/Can';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { LicenseIntakeDetail, LicenseIntakeGroup } from '../../../../types';
 import { useStorageQuotaDefaults } from '../../hooks/useStorageQuotaDefaults';
-import { formatBytes } from '../../utils/storageQuota';
+import { formatBytes } from '../../../../utils/storageQuota';
 import { fmtDateTime, periodOf } from './format';
-import { useFeature } from '../../hooks/useFeature';
-import { useDbQuotaOn } from '../../hooks/useDbQuotaOn';
+import { useFeature } from '../../../../hooks/useFeature';
+import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
 
 const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="grid gap-0.5 sm:grid-cols-[9rem_1fr] sm:gap-4">

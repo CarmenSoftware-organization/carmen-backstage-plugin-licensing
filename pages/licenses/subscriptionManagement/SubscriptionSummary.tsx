@@ -1,7 +1,7 @@
 import React from 'react';
-import { LicenseSummaryBand, deletedCountColor, type SummaryBandItem } from '../LicenseSummaryBand';
-import { useI18n } from '../../../hooks/useI18n';
-import type { SubscriptionSummary as SummaryType } from '../../../types';
+import { LicenseSummaryBand, deletedCountColor, type SummaryBandItem } from '../../../../../shared/tenancy/licenses/LicenseSummaryBand';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { SubscriptionSummary as SummaryType } from '../../../../../types';
 
 /** คีย์ของการ์ดที่กดแล้วกรองได้ — `deleted` ไม่อยู่ในนี้โดยตั้งใจ (ดู doc ของคอมโพเนนต์) */
 export type SummaryFilterKey = 'total' | 'active' | 'expired' | 'expiring_soon';

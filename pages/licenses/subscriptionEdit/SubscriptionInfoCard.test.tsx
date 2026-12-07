@@ -6,7 +6,7 @@ import { SubscriptionInfoCard, type SubscriptionFormData } from './SubscriptionI
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag
-vi.mock('../../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
+vi.mock('../../../../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
 
 const formData: SubscriptionFormData = {
   cluster_id: 'c1',

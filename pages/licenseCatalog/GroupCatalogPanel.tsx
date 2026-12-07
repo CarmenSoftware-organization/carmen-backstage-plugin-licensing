@@ -2,34 +2,34 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
 import licenseFeatureGroupService from '../../services/licenseFeatureGroupService';
-import subscriptionService from '../../services/subscriptionService';
-import type { LicenseFeatureGroup } from '../../types';
-import { getErrorDetail, devLog } from '../../utils/errorParser';
-import { useGlobalShortcuts } from '../../components/KeyboardShortcuts';
-import { useI18n } from '../../hooks/useI18n';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Badge } from '../../components/ui/badge';
-import { Card, CardContent } from '../../components/ui/card';
-import { DataTable } from '../../components/ui/data-table';
-import { TableSkeleton } from '../../components/TableSkeleton';
-import { EmptyState } from '../../components/EmptyState';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../../components/ui/dev-debug-sheet';
+import subscriptionService from '../../../../services/subscriptionService';
+import type { LicenseFeatureGroup } from '../../../../types';
+import { getErrorDetail, devLog } from '../../../../utils/errorParser';
+import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
+import { useI18n } from '../../../../hooks/useI18n';
+import { Button } from '../../../../components/ui/button';
+import { Input } from '../../../../components/ui/input';
+import { Badge } from '../../../../components/ui/badge';
+import { Card, CardContent } from '../../../../components/ui/card';
+import { DataTable } from '../../../../components/ui/data-table';
+import { TableSkeleton } from '../../../../components/TableSkeleton';
+import { EmptyState } from '../../../../components/EmptyState';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '../../components/ui/dropdown-menu';
-import Can from '../../components/Can';
+} from '../../../../components/ui/dropdown-menu';
+import Can from '../../../../components/Can';
 import { FeatureCompositionBar } from '../licenses/FeatureCompositionBar';
-import { cn } from '../../lib/utils';
-import { generateCSV, downloadCSV } from '../../utils/csvExport';
+import { cn } from '../../../../lib/utils';
+import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
 import { LayoutGrid, Plus, Search, Download, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { fetchAllPages, type PagedResponse } from '../../utils/fetchAllPages';
+import { fetchAllPages, type PagedResponse } from '../../../../utils/fetchAllPages';
 
 /**
  * ตารางชุดสิทธิ์ license — client-filtered ไม่ใช่ server-side

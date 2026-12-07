@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import Can from '../../../components/Can';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { seatUtilization } from '../../../utils/capacity';
-import type { SubscriptionBu, SubscriptionSeat } from '../../../types';
-import { cn } from '../../../lib/utils';
-import { useI18n } from '../../../hooks/useI18n';
+import Can from '../../../../../components/Can';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
+import { seatUtilization } from '../../../../../utils/capacity';
+import type { SubscriptionBu, SubscriptionSeat } from '../../../../../types';
+import { cn } from '../../../../../lib/utils';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface SeatsCardProps {
   seat: SubscriptionSeat;

@@ -1,6 +1,6 @@
-import api from './api';
-import type { FeatureState } from '../constants/featureFlags';
-import type { LicenseFeatureAdminRow } from '../types';
+import api from '../../../services/api';
+import type { FeatureState } from '../../../constants/featureFlags';
+import type { LicenseFeatureAdminRow } from '../../../types';
 
 const BASE = '/api-system/backstage/license-features';
 

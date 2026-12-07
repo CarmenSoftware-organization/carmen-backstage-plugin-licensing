@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import subscriptionService from '../services/subscriptionService';
-import { devLog } from '../utils/errorParser';
-import type { LicenseFeature } from '../types';
+import subscriptionService from '../../../services/subscriptionService';
+import { devLog } from '../../../utils/errorParser';
+import type { LicenseFeature } from '../../../types';
 
 export interface UseFeatureCatalogResult {
   /** ทุกแถวของแค็ตตาล็อก — ทั้ง module แม่ (`parent_key === null`) และลูก ปนกันในชุดเดียว */

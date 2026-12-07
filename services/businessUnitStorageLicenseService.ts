@@ -1,5 +1,5 @@
-import api from './api';
-import { buildQuery } from '../utils/buildQuery';
+import api from '../../../services/api';
+import { buildQuery } from '../../../utils/buildQuery';
 import type {
   BuStorageLicense,
   BuStorageLicenseInput,
@@ -8,7 +8,7 @@ import type {
   BuStorageLicensesResponse,
   BuStorageLicenseRow,
   PaginateParams,
-} from '../types';
+} from '../../../types';
 
 const BASE = (buId: string) => `/api-system/business-units/${encodeURIComponent(buId)}/storage-licenses`;
 

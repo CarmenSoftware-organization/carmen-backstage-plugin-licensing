@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import type { TKey } from '../../i18n/types';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TKey } from '../../../../i18n/types';
 
 export type LicenseTabId = 'quota' | 'seats' | 'subscriptions';
 

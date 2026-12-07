@@ -1,12 +1,12 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { Badge } from '../../components/ui/badge';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { Skeleton } from '../../components/ui/skeleton';
-import { useI18n } from '../../hooks/useI18n';
-import { useDbQuotaOn } from '../../hooks/useDbQuotaOn';
-import type { LicenseIntakeBuLicenses } from '../../types';
-import { formatBytes } from '../../utils/storageQuota';
+import { Badge } from '../../../../components/ui/badge';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { useI18n } from '../../../../hooks/useI18n';
+import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
+import type { LicenseIntakeBuLicenses } from '../../../../types';
+import { formatBytes } from '../../../../utils/storageQuota';
 import { periodOf } from './format';
 
 const STATE_LABEL_KEYS = {

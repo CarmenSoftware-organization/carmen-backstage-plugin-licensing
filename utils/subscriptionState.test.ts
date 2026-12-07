@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { isExpiringSoon } from './subscriptionState';
-import { DEFAULT_EXPIRING_SOON_DAYS } from '../pages/licenses/licenseDates';
+import { DEFAULT_EXPIRING_SOON_DAYS } from '../../../shared/tenancy/licenses/licenseDates';
 
 const NOW = new Date('2026-08-18T00:00:00.000Z');
 const daysFromNow = (days: number) => new Date(NOW.getTime() + days * 86_400_000).toISOString();

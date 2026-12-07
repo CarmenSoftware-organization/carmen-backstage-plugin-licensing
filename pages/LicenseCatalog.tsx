@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import { TabStrip, type TabStripItem } from '../components/TabStrip';
-import { useI18n } from '../hooks/useI18n';
-import { useAuth } from '../context/AuthContext';
-import { useFeatureFlags } from '../context/FeatureFlagContext';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import { TabStrip, type TabStripItem } from '../../../components/TabStrip';
+import { useI18n } from '../../../hooks/useI18n';
+import { useAuth } from '../../../context/AuthContext';
+import { useFeatureFlags } from '../../../context/FeatureFlagContext';
 import GroupCatalogPanel from './licenseCatalog/GroupCatalogPanel';
 import FeatureCatalogPanel from './licenseCatalog/FeatureCatalogPanel';
 

@@ -4,7 +4,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
-vi.mock('../../components/Layout', () => ({
+vi.mock('../../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -15,14 +15,14 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
-vi.mock('../../services/subscriptionService', () => ({
+vi.mock('../../../../services/subscriptionService', () => ({
   default: {
     getAll: vi.fn(),
     getById: vi.fn(),
@@ -37,24 +37,24 @@ vi.mock('../../services/subscriptionService', () => ({
 vi.mock('../../services/licenseFeatureGroupService', () => ({
   default: { getAll: vi.fn(), getById: vi.fn() },
 }));
-vi.mock('../../services/businessUnitService', () => ({
+vi.mock('../../../../services/businessUnitService', () => ({
   default: { getAll: vi.fn() },
 }));
-vi.mock('../../services/clusterService', () => ({
+vi.mock('../../../../services/clusterService', () => ({
   default: { getAll: vi.fn() },
 }));
 
 import SubscriptionForm from './SubscriptionForm';
-import { ExpiryThresholdProvider } from '../../context/ExpiryThresholdContext';
-import subscriptionService from '../../services/subscriptionService';
+import { ExpiryThresholdProvider } from '../../../../context/ExpiryThresholdContext';
+import subscriptionService from '../../../../services/subscriptionService';
 import licenseFeatureGroupService from '../../services/licenseFeatureGroupService';
-import businessUnitService from '../../services/businessUnitService';
-import clusterService from '../../services/clusterService';
-import type { SubscriptionDetail } from '../../types';
+import businessUnitService from '../../../../services/businessUnitService';
+import clusterService from '../../../../services/clusterService';
+import type { SubscriptionDetail } from '../../../../types';
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag
-vi.mock('../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
+vi.mock('../../../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

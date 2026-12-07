@@ -1,8 +1,8 @@
 import React from 'react';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import { FEATURE_STATES, type FeatureState } from '../../constants/featureFlags';
-import type { TKey } from '../../i18n/types';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import { FEATURE_STATES, type FeatureState } from '../../../../constants/featureFlags';
+import type { TKey } from '../../../../i18n/types';
 
 export type CatalogFilter = FeatureState | 'all';
 

@@ -26,7 +26,7 @@ const makeLocalStorage = () => {
   };
 };
 
-vi.mock('../../components/Layout', () => ({
+vi.mock('../../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -39,18 +39,18 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
-vi.mock('../../services/clusterService', () => ({
+vi.mock('../../../../services/clusterService', () => ({
   default: { getAll: vi.fn() },
 }));
 
-vi.mock('../../services/subscriptionService', () => ({
+vi.mock('../../../../services/subscriptionService', () => ({
   default: {
     getAll: vi.fn(),
     getSummary: vi.fn(),
@@ -63,12 +63,12 @@ vi.mock('../../services/subscriptionService', () => ({
 }));
 
 import SubscriptionTable from './SubscriptionTable';
-import subscriptionService from '../../services/subscriptionService';
-import clusterService from '../../services/clusterService';
+import subscriptionService from '../../../../services/subscriptionService';
+import clusterService from '../../../../services/clusterService';
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag
-vi.mock('../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
+vi.mock('../../../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
 
 /**
  * เกณฑ์ "ใกล้หมดอายุ" ย้ายจาก constant ไปเป็นค่าตั้งใน Backstage Config คอมโพเนนต์จึงอ่านผ่าน
@@ -76,7 +76,7 @@ vi.mock('../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
  * จึงยังยืนยันพฤติกรรมเดียวกับก่อนเปลี่ยน
  * Mocked with 30, the former constant, so every assertion here still tests the same behaviour.
  */
-vi.mock('../../context/ExpiryThresholdContext', () => ({
+vi.mock('../../../../context/ExpiryThresholdContext', () => ({
   DEFAULT_EXPIRY_THRESHOLDS: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },
   useExpiryThresholds: () => ({
     thresholds: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },

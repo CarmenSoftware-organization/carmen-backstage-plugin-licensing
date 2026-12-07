@@ -1,4 +1,4 @@
-import type { BuStorageLicense } from '../../types';
+import type { BuStorageLicense } from '../../../../types';
 
 /** note ที่ migration ใส่ให้ใบที่แปลงมาจากโควตาที่ตั้งมือแบบเดิม */
 export const MIGRATED_NOTE = 'Migrated from manual quota';

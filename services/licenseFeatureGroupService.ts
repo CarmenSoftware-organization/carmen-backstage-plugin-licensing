@@ -1,11 +1,11 @@
-import api from './api';
-import { buildQuery } from '../utils/buildQuery';
+import api from '../../../services/api';
+import { buildQuery } from '../../../utils/buildQuery';
 import type {
   PaginateParams,
   LicenseFeatureGroupsResponse,
   LicenseFeatureGroupDetail,
   LicenseFeatureGroupWriteInput,
-} from '../types';
+} from '../../../types';
 
 // ตรงกับ defaultSearchFields ฝั่ง backend (license-feature-group.service.ts)
 const defaultSearchFields = ['code', 'name'];

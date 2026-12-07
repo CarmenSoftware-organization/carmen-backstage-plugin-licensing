@@ -1,4 +1,4 @@
-import type { LicenseFeature } from '../../../types';
+import type { LicenseFeature } from '../../../../../types';
 import { ancestorsOf, descendantKeys, flattenDescendants } from '../../../utils/featureTree';
 
 /**
