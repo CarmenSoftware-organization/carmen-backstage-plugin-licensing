@@ -1,27 +1,29 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useLocation, useSearchParams } from 'react-router-dom';
-import Layout from '../../../../components/Layout';
-import { PageHeader } from '../../../../components/PageHeader';
-import { TabStrip, type TabStripItem } from '../../../../components/TabStrip';
-import clusterService from '../../../../services/clusterService';
-import { fetchAllBusinessUnits } from '../../../../utils/fetchAllBusinessUnits';
-import clusterLicenseService from '../../../../services/clusterLicenseService';
-import { useAuth } from '../../../../context/AuthContext';
-import { devLog, isNotFoundError } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
+import { Layout, PageHeader, TabStrip, type TabStripItem } from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService, clusterLicenseService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  fetchAllBusinessUnits,
+  devLog,
+  isNotFoundError,
+  sumActiveLicenses,
+  activeLicense,
+  isPerpetual,
+  isClusterLicenseExpiringSoon as quotaExpiringSoon,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  useLicenseLedger,
+  useClusterSeatLicenses,
+  useClusterSubscriptions,
+  daysLeft,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnit, Cluster, ClusterLicense } from '@carmen/backstage-plugin-sdk/types';
 import { LicenseHealthStrip, type LicenseHealthFacts, type LicenseTabId } from './LicenseHealthStrip';
-import { useLicenseLedger } from '../../../../shared/tenancy/licenses/useLicenseLedger';
-import { useClusterSeatLicenses } from '../../../../shared/tenancy/licenses/useClusterSeatLicenses';
-import { useClusterSubscriptions } from '../../../../shared/tenancy/licenses/useClusterSubscriptions';
 import { BuQuotaSection } from './sections/BuQuotaSection';
 import { SeatSection } from './sections/SeatSection';
 import { SubscriptionSection } from './sections/SubscriptionSection';
-import { sumActiveLicenses } from '../../../../utils/buLicense';
-import { activeLicense, isPerpetual, isExpiringSoon as quotaExpiringSoon } from '../../../../utils/clusterLicense';
 import { isExpiringSoon as subExpiringSoon } from '../../utils/subscriptionState';
-import { daysLeft } from '../../../../shared/tenancy/licenses/licenseDates';
-import type { BusinessUnit, Cluster, ClusterLicense } from '../../../../types';
 
 const TAB_IDS: LicenseTabId[] = ['quota', 'seats', 'subscriptions'];
 const isTabId = (v: string | null): v is LicenseTabId =>

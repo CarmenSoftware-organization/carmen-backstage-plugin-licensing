@@ -1,12 +1,9 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
-import type { LicenseIntakeBuLicenses } from '../../../../types';
-import { formatBytes } from '../../../../utils/storageQuota';
+import { Badge, FetchErrorState, Skeleton } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useDbQuotaOn } from '@carmen/backstage-plugin-sdk/hooks';
+import { formatBytes } from '@carmen/backstage-plugin-sdk/utils';
+import type { LicenseIntakeBuLicenses } from '@carmen/backstage-plugin-sdk/types';
 import { periodOf } from './format';
 
 const STATE_LABEL_KEYS = {

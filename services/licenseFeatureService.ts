@@ -1,6 +1,6 @@
-import api from '../../../services/api';
-import type { FeatureState } from '../../../constants/featureFlags';
-import type { LicenseFeatureAdminRow } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import type { FeatureState } from '@carmen/backstage-plugin-sdk/utils';
+import type { LicenseFeatureAdminRow } from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = '/api-system/backstage/license-features';
 

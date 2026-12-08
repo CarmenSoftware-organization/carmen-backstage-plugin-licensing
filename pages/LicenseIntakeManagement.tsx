@@ -1,34 +1,41 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { Link } from 'react-router-dom';
-import { useHandoffParam } from '../../../hooks/useHandoffParam';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import licenseIntakeService from '../../../services/licenseIntakeService';
-import { getErrorDetail, devLog } from '../../../utils/errorParser';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { DataTable } from '../../../components/ui/data-table';
-import { Inbox, Download } from 'lucide-react';
-import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { useI18n } from '../../../hooks/useI18n';
-import { LicenseSummaryBand, type SummaryBandItem } from '../../../shared/tenancy/licenses/LicenseSummaryBand';
-import { readStoredPerpage } from '../../../utils/pageRange';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  SearchInput,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useHandoffParam, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { licenseIntakeService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  generateCSV,
+  downloadCSV,
+  readStoredPerpage,
+  hugColumns,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { LicenseSummaryBand, type SummaryBandItem } from '@carmen/backstage-plugin-sdk/tenancy';
 import type {
   LicenseIntake,
   LicenseIntakeGroup,
   LicenseIntakeStatus,
   LicenseIntakeSummary,
   PaginateParams,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
+import { Link } from 'react-router-dom';
+import { Inbox, Download } from 'lucide-react';
+import { toast } from 'sonner';
 import type { ColumnDef } from '@tanstack/react-table';
-import { hugColumns } from '../../../utils/hugColumns';
 
 type StatusFilter = LicenseIntakeStatus | 'all';
 

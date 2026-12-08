@@ -1,30 +1,39 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Download, FileText, Loader2, Plus, RotateCw } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { DataTable } from '../../../../components/ui/data-table';
-import { EmptyState } from '../../../../components/EmptyState';
-import { SearchInput } from '../../../../components/SearchInput';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import Can from '../../../../components/Can';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useDebouncedValue } from '../../../../hooks/useDebouncedValue';
-import { useI18n } from '../../../../hooks/useI18n';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
-import { devLog } from '../../../../utils/errorParser';
-import { auditColumns } from '../../../../components/auditColumns';
-import { hugColumns } from '../../../../utils/hugColumns';
-import { normalizeAudit, auditCsvFields } from '../../../../utils/audit';
-import { formatBytes } from '../../../../utils/storageQuota';
-import { readStoredPerpage } from '../../../../utils/pageRange';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  EmptyState,
+  SearchInput,
+  TableSkeleton,
+  Can,
+  useGlobalShortcuts,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useDebouncedValue, useI18n, useDbQuotaOn } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  generateCSV,
+  downloadCSV,
+  devLog,
+  hugColumns,
+  normalizeAudit,
+  auditCsvFields,
+  formatBytes,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { LicenseSummaryBand, type SummaryBandItem } from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  BuStorageLicenseRow,
+  BuStorageLicenseSummary,
+} from '@carmen/backstage-plugin-sdk/types';
 import storageLicenseService from '../../services/businessUnitStorageLicenseService';
 import { storageLicenseSource as sourceOf } from './storageLicenseSource';
 import { useStorageQuotaDefaults } from '../../hooks/useStorageQuotaDefaults';
-import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
-import { LicenseSummaryBand, type SummaryBandItem } from '../../../../shared/tenancy/licenses/LicenseSummaryBand';
-import type { BuStorageLicenseRow, BuStorageLicenseSummary } from '../../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 const PAGE_KEY = 'page_storage_license';

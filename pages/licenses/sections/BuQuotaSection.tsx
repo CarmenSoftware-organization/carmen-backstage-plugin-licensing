@@ -1,23 +1,45 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, Plus, RefreshCw, Ticket } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
-import { ConfirmDialog } from '../../../../../components/ui/confirm-dialog';
-import { EmptyState } from '../../../../../components/EmptyState';
-import { TableSkeleton } from '../../../../../components/TableSkeleton';
-import { AuditMeta } from '../../../../../components/AuditMeta';
-import { LicenseCoverageBar, type CoverageInterval } from '../../../../../shared/tenancy/licenses/LicenseCoverageBar';
-import { activeLicense, licenseStatus, statusMap, isPerpetual, isExpiringSoon } from '../../../../../utils/clusterLicense';
-import { latestActor } from '../../../../../utils/audit';
-import { fmtDate, daysLeft, coverageWindow } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { rankBusinessUnits, countOverLimit } from '../../../../../utils/businessUnitRank';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { TKey } from '../../../../../i18n/types';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Badge,
+  Button,
+  ConfirmDialog,
+  EmptyState,
+  TableSkeleton,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  activeLicense,
+  clusterLicenseStatus as licenseStatus,
+  statusMap,
+  isPerpetual,
+  isClusterLicenseExpiringSoon as isExpiringSoon,
+  latestActor,
+  rankBusinessUnits,
+  countOverLimit,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  LicenseCoverageBar,
+  type CoverageInterval,
+  fmtDate,
+  daysLeft,
+  coverageWindow,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  BusinessUnit,
+  ClusterLicense,
+  ClusterLicenseStatus,
+  Subscription,
+} from '@carmen/backstage-plugin-sdk/types';
 import { isExpiringSoon as subExpiringSoon } from '../../../utils/subscriptionState';
-import type { BusinessUnit, ClusterLicense, ClusterLicenseStatus, Subscription } from '../../../../../types';
 
 export interface BuQuotaSectionProps {
   clusterId: string;

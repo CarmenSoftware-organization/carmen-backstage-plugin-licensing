@@ -1,13 +1,18 @@
 import { useCallback } from 'react';
-import { Input } from '../../../../../components/ui/input';
-import { Label } from '../../../../../components/ui/label';
-import { Badge } from '../../../../../components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
-import { ReadOnlyField } from '../../../../../components/ReadOnlyField';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { TKey } from '../../../../../i18n/types';
-import type { SubscriptionStatus } from '../../../../../types';
-import { useFeature } from '../../../../../hooks/useFeature';
+import {
+  Input,
+  Label,
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  ReadOnlyField,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useFeature } from '@carmen/backstage-plugin-sdk/hooks';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { SubscriptionStatus } from '@carmen/backstage-plugin-sdk/types';
 
 export interface SubscriptionFormData {
   cluster_id: string;

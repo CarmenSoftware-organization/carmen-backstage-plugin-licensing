@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '../../../context/AuthContext';
-import backstageConfigService from '../../../services/backstageConfigService';
-import { devLog } from '../../../utils/errorParser';
-import type { StorageQuotaConfig } from '../../../types';
+import { useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { devLog } from '@carmen/backstage-plugin-sdk/utils';
+import type { StorageQuotaConfig } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * ค่า default สดของโควตา storage จาก config `storage_quota` (ไบต์)

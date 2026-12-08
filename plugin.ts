@@ -2,7 +2,7 @@ import { lazy } from 'react';
 import { KeyRound, LayoutGrid, Tags, Inbox, HardDrive } from 'lucide-react';
 import { SEAT_CONFIG, BU_QUOTA_CONFIG, INTERFACE_CONFIG } from './pages/licenses/licenseKindConfig';
 import { SubscriptionEditRedirect, LegacyLicenseModuleRedirect } from './redirects';
-import type { BackstagePlugin } from '../types';
+import type { BackstagePlugin } from '@carmen/backstage-plugin-sdk';
 
 /**
  * Licensing plugin — ถอดออกได้โดยลบบรรทัดใน `src/plugins/registry.ts` · ปิดชั่วคราวได้ที่ /backstage/features
@@ -22,7 +22,7 @@ const LicenseIntakeDetail = lazy(() => import('./pages/LicenseIntakeDetail'));
 const plugin: BackstagePlugin = {
   id: 'licensing',
   name: 'Licensing',
-  version: '1.0.0',
+  version: '1.0.1',
   routes: [
     {
       path: '/licenses',

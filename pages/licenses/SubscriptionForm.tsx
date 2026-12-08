@@ -1,34 +1,50 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import Layout from '../../../../components/Layout';
-import { PageHeader } from '../../../../components/PageHeader';
-import subscriptionService from '../../../../services/subscriptionService';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
+import {
+  Layout,
+  PageHeader,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  DevDebugSheet,
+  ConfirmDialog,
+  EmptyState,
+  Skeleton,
+  Can,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  useUnsavedChanges,
+  type ClusterOption,
+  useAuth,
+  useI18n,
+  useExpiryThresholds,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { subscriptionService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  validateField,
+  getErrorDetail,
+  devLog,
+  isNotFoundError,
+  parseApiError,
+  licenseActionErrorMessage,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  fetchAllBusinessUnits,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { BusinessUnit, SubscriptionDetail } from '@carmen/backstage-plugin-sdk/types';
 import { Save, X, Loader2, SearchX, Trash2 } from 'lucide-react';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import { toast } from 'sonner';
-import { EmptyState } from '../../../../components/EmptyState';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import Can from '../../../../components/Can';
-import { validateField } from '../../../../utils/validation';
-import { getErrorDetail, devLog, isNotFoundError, parseApiError, licenseActionErrorMessage } from '../../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
-import type { ClusterOption } from '../../../../hooks/useClusterSearch';
-import { fetchAllBusinessUnits } from '../../../../utils/fetchAllBusinessUnits';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
 import { IssuedSubscriptionPlate } from './subscriptionEdit/IssuedSubscriptionPlate';
 import { SubscriptionInfoCard, type SubscriptionFormData } from './subscriptionEdit/SubscriptionInfoCard';
 import { GroupSelectionCard } from './subscriptionEdit/GroupSelectionCard';
 import { SubscriptionCreateForm } from './subscriptionCreate/SubscriptionCreateForm';
 import { SubscriptionDraftPlate } from './subscriptionCreate/SubscriptionDraftPlate';
 import { todayYmd } from './subscriptionCreate/subscriptionTerm';
-import type { BusinessUnit, SubscriptionDetail } from '../../../../types';
 
 // ISO 8601 Z <-> the plain 'YYYY-MM-DD' an <input type="date"> wants.
 //

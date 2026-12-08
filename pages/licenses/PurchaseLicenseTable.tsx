@@ -2,38 +2,64 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Download, FileText, Filter, Loader2, RotateCw, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { DataTable } from '../../../../components/ui/data-table';
-import { EmptyState } from '../../../../components/EmptyState';
-import { SearchInput } from '../../../../components/SearchInput';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
 import {
-  Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger,
-} from '../../../../components/ui/sheet';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { TypeToConfirmDialog } from '../../../../components/TypeToConfirmDialog';
-import { useAuth } from '../../../../context/AuthContext';
-import { useDebouncedValue } from '../../../../hooks/useDebouncedValue';
-import { useI18n } from '../../../../hooks/useI18n';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
-import { devLog, licenseActionErrorMessage } from '../../../../utils/errorParser';
-import { fmtDate, isPerpetual, daysLeft } from '../../../../shared/tenancy/licenses/licenseDates';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
-import type { ExpiryThresholdsConfig } from '../../../../types';
-import { auditColumns } from '../../../../components/auditColumns';
-import { hugColumns } from '../../../../utils/hugColumns';
-import { normalizeAudit, auditCsvFields } from '../../../../utils/audit';
-import { licenseStatus as buLicenseStatus } from '../../../../utils/buLicense';
-import { licenseStatus as clusterLicenseStatus } from '../../../../utils/clusterLicense';
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  EmptyState,
+  SearchInput,
+  TableSkeleton,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  useGlobalShortcuts,
+  TypeToConfirmDialog,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  useAuth,
+  useDebouncedValue,
+  useI18n,
+  useExpiryThresholds,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterLicenseService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  generateCSV,
+  downloadCSV,
+  devLog,
+  licenseActionErrorMessage,
+  hugColumns,
+  normalizeAudit,
+  auditCsvFields,
+  buLicenseStatus,
+  clusterLicenseStatus,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  fmtDate,
+  isPerpetual,
+  daysLeft,
+  LicenseSummaryBand,
+  deletedCountColor,
+  type SummaryBandItem,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  ExpiryThresholdsConfig,
+  SeatLicenseRow,
+  BuQuotaLicenseRow,
+  InterfaceLicenseRow,
+  PaginateParams,
+  LicenseFleetSummary,
+} from '@carmen/backstage-plugin-sdk/types';
 import type { LicenseKind, LicenseKindConfig } from './licenseKindConfig';
-import type { SeatLicenseRow, BuQuotaLicenseRow, InterfaceLicenseRow, PaginateParams, LicenseFleetSummary } from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
 import type { ColumnDef, Row } from '@tanstack/react-table';
-import { readStoredPerpage } from '../../../../utils/pageRange';
-import clusterLicenseService from '../../../../services/clusterLicenseService';
-import { LicenseSummaryBand, deletedCountColor, type SummaryBandItem } from '../../../../shared/tenancy/licenses/LicenseSummaryBand';
 import { DeletedLicenseTable, type DeletedViewControl } from './DeletedLicenseTable';
 
 type StatusFilterValue = 'active' | 'superseded' | 'capped' | 'scheduled' | 'expired' | 'cancelled';

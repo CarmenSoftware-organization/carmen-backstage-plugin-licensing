@@ -1,8 +1,10 @@
-import businessUnitInterfaceLicenseService from '../../../../services/businessUnitInterfaceLicenseService';
-import businessUnitLicenseService from '../../../../services/businessUnitLicenseService';
-import clusterLicenseService from '../../../../services/clusterLicenseService';
-import clusterService from '../../../../services/clusterService';
-import type { ExpiryThresholdsConfig } from '../../../../types';
+import {
+  businessUnitInterfaceLicenseService,
+  businessUnitLicenseService,
+  clusterLicenseService,
+  clusterService,
+} from '@carmen/backstage-plugin-sdk/api';
+import type { ExpiryThresholdsConfig } from '@carmen/backstage-plugin-sdk/types';
 
 export type LicenseKind = 'seat' | 'bu-quota' | 'interface';
 

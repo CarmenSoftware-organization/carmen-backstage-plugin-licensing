@@ -2,29 +2,40 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Archive, ArrowLeft, Loader2, MoreHorizontal, RotateCcw, RotateCw, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { ColumnDef } from '@tanstack/react-table';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { DataTable } from '../../../../components/ui/data-table';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
-} from '../../../../components/ui/dropdown-menu';
-import { EmptyState } from '../../../../components/EmptyState';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import { TypeToConfirmDialog } from '../../../../components/TypeToConfirmDialog';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import Can from '../../../../components/Can';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
-import { devLog, licenseActionErrorMessage } from '../../../../utils/errorParser';
-import { isUnknownActor, normalizeAudit, type AuditActor } from '../../../../utils/audit';
-import { fmtCoverageRange } from '../../../../shared/tenancy/licenses/licenseDates';
-import businessUnitLicenseService from '../../../../services/businessUnitLicenseService';
-import clusterLicenseService from '../../../../services/clusterLicenseService';
-import businessUnitInterfaceLicenseService from '../../../../services/businessUnitInterfaceLicenseService';
-import subscriptionService from '../../../../services/subscriptionService';
-import type { PaginateParams } from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  ConfirmDialog,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  EmptyState,
+  TableSkeleton,
+  TypeToConfirmDialog,
+  AuditMeta,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  businessUnitLicenseService,
+  clusterLicenseService,
+  businessUnitInterfaceLicenseService,
+  subscriptionService,
+} from '@carmen/backstage-plugin-sdk/api';
+import {
+  devLog,
+  licenseActionErrorMessage,
+  isUnknownActor,
+  normalizeAudit,
+  type AuditActor,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { fmtCoverageRange } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { PaginateParams } from '@carmen/backstage-plugin-sdk/types';
 
 export type DeletedLicenseKind = 'subscription' | 'seat' | 'bu-quota' | 'interface';
 
