@@ -1,4 +1,4 @@
-import type { LicenseFeature } from '../../../../../types';
+import type { LicenseFeature } from '@carmen/backstage-plugin-sdk/types';
 import { ancestorsOf, descendantKeys, flattenDescendants } from '../../../utils/featureTree';
 
 /**

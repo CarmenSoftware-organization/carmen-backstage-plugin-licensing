@@ -1,28 +1,35 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import licenseFeatureService from '../../services/licenseFeatureService';
-import type { LicenseFeatureAdminRow } from '../../../../types';
-import { type FeatureState } from '../../../../constants/featureFlags';
+import {
+  useGlobalShortcuts,
+  Button,
+  Input,
+  Card,
+  CardContent,
+  TableSkeleton,
+  EmptyState,
+  FetchErrorState,
+  DevDebugSheet,
+  ConfirmDialog,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  type FeatureState,
+  getErrorDetail,
+  devLog,
+  isVersionConflict,
+  notifyVersionConflict,
+  generateCSV,
+  downloadCSV,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { LicenseFeatureAdminRow } from '@carmen/backstage-plugin-sdk/types';
 import { moduleOf } from '../licenses/subscriptionEdit/featureSelection';
 import { descendantKeys, flattenDescendants } from '../../utils/featureTree';
-import { getErrorDetail, devLog } from '../../../../utils/errorParser';
-import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useAuth } from '../../../../context/AuthContext';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import { EmptyState } from '../../../../components/EmptyState';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import { CatalogStateBar, type CatalogFilter } from '../licenseFeatures/CatalogStateBar';
 import { ModuleShelf, type ModuleGroup } from '../licenseFeatures/ModuleShelf';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
 import { Tags, Search, Download } from 'lucide-react';
 import { toast } from 'sonner';
-import type { TKey } from '../../../../i18n/types';
 
 /**
  * คีย์คำอธิบายของหน้านี้โดยเฉพาะ — **ห้ามใช้ของหน้า Feature Flags ซ้ำ**

@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import licenseFeatureGroupService from '../../../services/licenseFeatureGroupService';
-import subscriptionService from '../../../../../services/subscriptionService';
-import type { LicenseFeatureGroup, LicenseFeature } from '../../../../../types';
-import { getErrorDetail, devLog } from '../../../../../utils/errorParser';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { Button } from '../../../../../components/ui/button';
-import { Badge } from '../../../../../components/ui/badge';
-import { Skeleton } from '../../../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../../../components/FetchErrorState';
+import { Button, Badge, Skeleton, FetchErrorState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { subscriptionService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  fetchAllPages,
+  type PagedResponse,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { LicenseFeatureGroup, LicenseFeature } from '@carmen/backstage-plugin-sdk/types';
 import { ChevronRight, ChevronDown, ExternalLink, X } from 'lucide-react';
-import { fetchAllPages, type PagedResponse } from '../../../../../utils/fetchAllPages';
 
 export interface GroupSelectionCardProps {
   /** กลุ่มที่ใบนี้เลือกไว้ — id ล้วน */

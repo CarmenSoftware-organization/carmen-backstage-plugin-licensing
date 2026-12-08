@@ -45,12 +45,14 @@ vi.mock('../../../../services/clusterService', () => ({
 }));
 
 import SubscriptionForm from './SubscriptionForm';
-import { ExpiryThresholdProvider } from '../../../../context/ExpiryThresholdContext';
-import subscriptionService from '../../../../services/subscriptionService';
+import { ExpiryThresholdProvider } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  subscriptionService,
+  businessUnitService,
+  clusterService,
+} from '@carmen/backstage-plugin-sdk/api';
+import type { SubscriptionDetail } from '@carmen/backstage-plugin-sdk/types';
 import licenseFeatureGroupService from '../../services/licenseFeatureGroupService';
-import businessUnitService from '../../../../services/businessUnitService';
-import clusterService from '../../../../services/clusterService';
-import type { SubscriptionDetail } from '../../../../types';
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag

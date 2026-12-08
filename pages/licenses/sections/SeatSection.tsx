@@ -2,24 +2,40 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, RefreshCw, Users } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
-import { ConfirmDialog } from '../../../../../components/ui/confirm-dialog';
-import { EmptyState } from '../../../../../components/EmptyState';
-import { TableSkeleton } from '../../../../../components/TableSkeleton';
-import { AuditMeta } from '../../../../../components/AuditMeta';
-import businessUnitLicenseService from '../../../../../services/businessUnitLicenseService';
-import type { SeatRow } from '../../../../../shared/tenancy/licenses/useClusterSeatLicenses';
-import { LicenseCoverageBar, type CoverageInterval } from '../../../../../shared/tenancy/licenses/LicenseCoverageBar';
-import { sumActiveLicenses, licenseStatus, isExpiringSoon, isMigratedPlaceholder } from '../../../../../utils/buLicense';
-import { latestActor } from '../../../../../utils/audit';
-import { getErrorDetail } from '../../../../../utils/errorParser';
-import { isPerpetual, fmtDate, daysLeft, coverageWindow } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { TKey } from '../../../../../i18n/types';
-import type { BusinessUnitLicense, BuLicenseStatus } from '../../../../../types';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Badge,
+  Button,
+  ConfirmDialog,
+  EmptyState,
+  TableSkeleton,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitLicenseService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  sumActiveLicenses,
+  buLicenseStatus as licenseStatus,
+  isBuLicenseExpiringSoon as isExpiringSoon,
+  isMigratedPlaceholder,
+  latestActor,
+  getErrorDetail,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  type SeatRow,
+  LicenseCoverageBar,
+  type CoverageInterval,
+  isPerpetual,
+  fmtDate,
+  daysLeft,
+  coverageWindow,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { BusinessUnitLicense, BuLicenseStatus } from '@carmen/backstage-plugin-sdk/types';
 
 export interface SeatSectionProps {
   /** ผลของ `useClusterSeatLicenses` ที่เพจแม่ถือไว้ — section นี้ไม่ดึงข้อมูลเอง (ดู docblock) */

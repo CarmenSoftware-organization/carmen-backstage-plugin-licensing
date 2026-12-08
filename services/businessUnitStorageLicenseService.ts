@@ -1,5 +1,5 @@
-import api from '../../../services/api';
-import { buildQuery } from '../../../utils/buildQuery';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import { buildQuery } from '@carmen/backstage-plugin-sdk/utils';
 import type {
   BuStorageLicense,
   BuStorageLicenseInput,
@@ -8,7 +8,7 @@ import type {
   BuStorageLicensesResponse,
   BuStorageLicenseRow,
   PaginateParams,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = (buId: string) => `/api-system/business-units/${encodeURIComponent(buId)}/storage-licenses`;
 

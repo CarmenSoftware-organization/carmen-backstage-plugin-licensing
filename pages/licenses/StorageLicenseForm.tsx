@@ -2,36 +2,57 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Loader2, Save, SearchX, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
-import Layout from '../../../../components/Layout';
-import Can from '../../../../components/Can';
-import { PageHeader } from '../../../../components/PageHeader';
-import { EmptyState } from '../../../../components/EmptyState';
-import { BusinessUnitPicker } from '../../../../components/BusinessUnitPicker';
-import { ReadOnlyField } from '../../../../components/ReadOnlyField';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { Textarea } from '../../../../components/ui/textarea';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Layout,
+  Can,
+  PageHeader,
+  EmptyState,
+  BusinessUnitPicker,
+  ReadOnlyField,
+  useGlobalShortcuts,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  ConfirmDialog,
+  DevDebugSheet,
+  Input,
+  Label,
+  Skeleton,
+  Textarea,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  useAuth,
+  useI18n,
+  useUnsavedChanges,
+  type BusinessUnitOption,
+  useDbQuotaOn,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  normalizeAudit,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  devLog,
+  getErrorDetail,
+  isNotFoundError,
+  parseApiError,
+  bytesToGbInput,
+  formatBytes,
+  gbInputToBytes,
+  isValidQuotaInput,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  BuStorageLicense,
+  BuStorageLicenseInput,
+  BuStorageLicenseRow,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useStorageQuotaDefaults } from '../../hooks/useStorageQuotaDefaults';
-import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
-import type { BusinessUnitOption } from '../../../../hooks/useBusinessUnitSearch';
-import { useDbQuotaOn } from '../../../../hooks/useDbQuotaOn';
-import businessUnitService from '../../../../services/businessUnitService';
 import storageLicenseService from '../../services/businessUnitStorageLicenseService';
-import { normalizeAudit } from '../../../../utils/audit';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { devLog, getErrorDetail, isNotFoundError, parseApiError } from '../../../../utils/errorParser';
-import { bytesToGbInput, formatBytes, gbInputToBytes, isValidQuotaInput } from '../../../../utils/storageQuota';
 import { storageLicenseSource } from './storageLicenseSource';
-import type { BuStorageLicense, BuStorageLicenseInput, BuStorageLicenseRow } from '../../../../types';
 
 const LIST_PATH = '/licenses?tab=storage';
 

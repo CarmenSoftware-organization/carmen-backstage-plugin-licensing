@@ -63,8 +63,7 @@ vi.mock('../../../../services/subscriptionService', () => ({
 }));
 
 import SubscriptionTable from './SubscriptionTable';
-import subscriptionService from '../../../../services/subscriptionService';
-import clusterService from '../../../../services/clusterService';
+import { subscriptionService, clusterService } from '@carmen/backstage-plugin-sdk/api';
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag

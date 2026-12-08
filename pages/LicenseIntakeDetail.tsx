@@ -1,34 +1,50 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import licenseIntakeService from '../../../services/licenseIntakeService';
-import { parseApiError, isNotFoundError, devLog } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { LICENSE_INTAKES_CHANGED_EVENT } from '../../../hooks/useLicenseIntakePendingCount';
-import { useAuth } from '../../../context/AuthContext';
-import { useI18n } from '../../../hooks/useI18n';
-import Can from '../../../components/Can';
-import { BusinessUnitPicker } from '../../../components/BusinessUnitPicker';
-import type { BusinessUnitOption } from '../../../hooks/useBusinessUnitSearch';
-import { EmptyState } from '../../../components/EmptyState';
-import { FetchErrorState } from '../../../components/FetchErrorState';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { Label } from '../../../components/ui/label';
-import { Skeleton } from '../../../components/ui/skeleton';
+import {
+  Layout,
+  PageHeader,
+  Can,
+  BusinessUnitPicker,
+  EmptyState,
+  FetchErrorState,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  ConfirmDialog,
+  DevDebugSheet,
+  Label,
+  Skeleton,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  LICENSE_INTAKES_CHANGED_EVENT,
+  useAuth,
+  useI18n,
+  type BusinessUnitOption,
+  useFeature,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { licenseIntakeService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  parseApiError,
+  isNotFoundError,
+  devLog,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { LICENSE_SECTION_IDS } from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  LicenseIntakeBuLicenses,
+  LicenseIntakeDetail as IntakeDetail,
+  LicenseIntakeStatus,
+} from '@carmen/backstage-plugin-sdk/types';
 import { Check, SearchX, X } from 'lucide-react';
 import { toast } from 'sonner';
 import IntakeSoldCard from './licenseIntakes/IntakeSoldCard';
 import IntakeOverlapPanel from './licenseIntakes/IntakeOverlapPanel';
 import RejectIntakeDialog from './licenseIntakes/RejectIntakeDialog';
 import { fmtDateTime } from './licenseIntakes/format';
-import { LICENSE_SECTION_IDS } from '../../../shared/tenancy/businessUnitEdit/LicenseSummaryStrip';
-import type { LicenseIntakeBuLicenses, LicenseIntakeDetail as IntakeDetail, LicenseIntakeStatus } from '../../../types';
-import { useFeature } from '../../../hooks/useFeature';
 
 const STATUS_VARIANT: Record<LicenseIntakeStatus, 'warning' | 'success' | 'secondary'> = {
   pending: 'warning',

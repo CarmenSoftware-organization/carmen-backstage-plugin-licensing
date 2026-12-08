@@ -1,14 +1,21 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Layout from '../../../../components/Layout';
-import { PageHeader } from '../../../../components/PageHeader';
-import { useAuth } from '../../../../context/AuthContext';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../components/ui/select';
-import { TabStrip, type TabStripItem } from '../../../../components/TabStrip';
-import clusterService from '../../../../services/clusterService';
-import { devLog } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import { FleetCapacity } from '../../../../shared/tenancy/clusterManagement/FleetCapacity';
+import {
+  Layout,
+  PageHeader,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  TabStrip,
+  type TabStripItem,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n, useFeature } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import { devLog } from '@carmen/backstage-plugin-sdk/utils';
+import { FleetCapacity } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { FleetSummary } from '@carmen/backstage-plugin-sdk/types';
 import ClusterLicenseTable from './ClusterLicenseTable';
 import SubscriptionTable from './SubscriptionTable';
 import { PurchaseLicenseTable } from './PurchaseLicenseTable';
@@ -16,8 +23,6 @@ import { StorageLicenseTable } from './StorageLicenseTable';
 import { AiCreditSummaryTable } from './AiCreditSummaryTable';
 import type { DeletedViewControl } from './DeletedLicenseTable';
 import { SEAT_CONFIG, BU_QUOTA_CONFIG, INTERFACE_CONFIG } from './licenseKindConfig';
-import type { FleetSummary } from '../../../../types';
-import { useFeature } from '../../../../hooks/useFeature';
 
 type LicenseView = 'cluster' | 'subscription' | 'seat' | 'bu-quota' | 'interface' | 'storage' | 'ai-credit';
 const VIEW_KEY = 'license_center_view';

@@ -1,16 +1,9 @@
 import { Loader2, Save, X } from 'lucide-react';
-import { Button } from '../../../../../components/ui/button';
-import { Card } from '../../../../../components/ui/card';
-import { Input } from '../../../../../components/ui/input';
-import { Label } from '../../../../../components/ui/label';
-import Can from '../../../../../components/Can';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { ClusterPicker } from '../../../../../components/ClusterPicker';
-import type { ClusterOption } from '../../../../../hooks/useClusterSearch';
-import type { BusinessUnit } from '../../../../../types';
+import { Button, Card, Input, Label, Can, ClusterPicker } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, type ClusterOption, useFeature } from '@carmen/backstage-plugin-sdk/hooks';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 import type { SubscriptionFormData } from '../subscriptionEdit/SubscriptionInfoCard';
 import { monthEndOptions, yearOf } from './subscriptionTerm';
-import { useFeature } from '../../../../../hooks/useFeature';
 
 // Same control shape a dozen other pages in this repo spell out inline — there is no shared
 // `<Select>` primitive here, and inventing one for this page would be a new visual system.

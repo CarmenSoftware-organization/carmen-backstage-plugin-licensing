@@ -1,45 +1,79 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import Layout from '../../../../components/Layout';
-import { PageHeader } from '../../../../components/PageHeader';
-import { normalizeAudit, isUnknownActor } from '../../../../utils/audit';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Input } from '../../../../components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../components/ui/select';
-import { Label } from '../../../../components/ui/label';
-import { Textarea } from '../../../../components/ui/textarea';
-import { cn } from '../../../../lib/utils';
-import { ReadOnlyField } from '../../../../components/ReadOnlyField';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
+import {
+  Layout,
+  PageHeader,
+  ConfirmDialog,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Label,
+  Textarea,
+  ReadOnlyField,
+  DevDebugSheet,
+  EmptyState,
+  Skeleton,
+  Can,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  useUnsavedChanges,
+  useAuth,
+  useI18n,
+  useExpiryThresholds,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitInterfaceLicenseService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  normalizeAudit,
+  isUnknownActor,
+  cn,
+  validateField,
+  devLog,
+  getErrorDetail,
+  isNotFoundError,
+  parseApiError,
+  licenseActionErrorMessage,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  buLicenseStatus,
+  clusterLicenseStatus,
+  fetchAllPages,
+  type PagedResponse,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  toIsoStartOfDay,
+  toIsoEndOfDay,
+  isPerpetual,
+  fmtDate,
+  PERPETUAL_END_DATE,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  BusinessUnitLicense,
+  ClusterLicense,
+  SeatLicenseRow,
+  BuQuotaLicenseRow,
+  InterfaceLicenseRow,
+  LicenseFeatureGroup,
+  BuLicenseStatus,
+  ClusterLicenseStatus,
+} from '@carmen/backstage-plugin-sdk/types';
 import { Save, X, Loader2, SearchX, AlertTriangle, Ban, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { EmptyState } from '../../../../components/EmptyState';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import Can from '../../../../components/Can';
-import { validateField } from '../../../../utils/validation';
-import { devLog, getErrorDetail, isNotFoundError, parseApiError, licenseActionErrorMessage } from '../../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
 import licenseFeatureGroupService from '../../services/licenseFeatureGroupService';
-import businessUnitInterfaceLicenseService from '../../../../services/businessUnitInterfaceLicenseService';
 import { IssuedLicensePlate } from './licenseEdit/IssuedLicensePlate';
 import type { StatusBadgeInfo } from './licenseEdit/IssuedLicensePlate';
-import { toIsoStartOfDay, toIsoEndOfDay, isPerpetual, fmtDate, PERPETUAL_END_DATE } from '../../../../shared/tenancy/licenses/licenseDates';
-import { licenseStatus as buLicenseStatus } from '../../../../utils/buLicense';
-import { licenseStatus as clusterLicenseStatus } from '../../../../utils/clusterLicense';
 import type { LicenseKind, LicenseKindConfig } from './licenseKindConfig';
-import type {
-  BusinessUnitLicense, ClusterLicense, SeatLicenseRow, BuQuotaLicenseRow, InterfaceLicenseRow,
-  LicenseFeatureGroup, BuLicenseStatus, ClusterLicenseStatus,
-} from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
-import { fetchAllPages, type PagedResponse } from '../../../../utils/fetchAllPages';
 
 type LicenseRow = SeatLicenseRow | BuQuotaLicenseRow | InterfaceLicenseRow;
 

@@ -1,8 +1,7 @@
 import React from 'react';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import { FEATURE_STATES, type FeatureState } from '../../../../constants/featureFlags';
-import type { TKey } from '../../../../i18n/types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn, FEATURE_STATES, type FeatureState } from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 
 export type CatalogFilter = FeatureState | 'all';
 

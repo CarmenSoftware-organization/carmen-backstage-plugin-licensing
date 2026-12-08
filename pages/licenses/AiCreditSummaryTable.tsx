@@ -1,22 +1,28 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Download, Loader2, RotateCw, Sparkles } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { DataTable } from '../../../../components/ui/data-table';
-import { EmptyState } from '../../../../components/EmptyState';
-import { SearchInput } from '../../../../components/SearchInput';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import { useDebouncedValue } from '../../../../hooks/useDebouncedValue';
-import { useI18n } from '../../../../hooks/useI18n';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
-import { devLog } from '../../../../utils/errorParser';
-import { readStoredPerpage } from '../../../../utils/pageRange';
-import aiCreditService from '../../../../services/aiCreditService';
-import { LICENSE_SECTION_IDS } from '../../../../shared/tenancy/businessUnitEdit/LicenseSummaryStrip';
-import type { AiCreditSummaryRow } from '../../../../types';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  EmptyState,
+  SearchInput,
+  TableSkeleton,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useDebouncedValue, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { aiCreditService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  generateCSV,
+  downloadCSV,
+  devLog,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { LICENSE_SECTION_IDS } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { AiCreditSummaryRow } from '@carmen/backstage-plugin-sdk/types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 const PAGE_KEY = 'page_ai_credit_summary';

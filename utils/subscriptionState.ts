@@ -1,4 +1,4 @@
-import type { SubscriptionState } from '../../../types';
+import type { SubscriptionState } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * true เมื่อสถานะที่แสดงผลยัง 'active' แต่เหลือไม่ถึง `days` วัน

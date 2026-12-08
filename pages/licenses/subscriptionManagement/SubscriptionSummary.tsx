@@ -1,7 +1,11 @@
 import React from 'react';
-import { LicenseSummaryBand, deletedCountColor, type SummaryBandItem } from '../../../../../shared/tenancy/licenses/LicenseSummaryBand';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { SubscriptionSummary as SummaryType } from '../../../../../types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  LicenseSummaryBand,
+  deletedCountColor,
+  type SummaryBandItem,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { SubscriptionSummary as SummaryType } from '@carmen/backstage-plugin-sdk/types';
 
 /** คีย์ของการ์ดที่กดแล้วกรองได้ — `deleted` ไม่อยู่ในนี้โดยตั้งใจ (ดู doc ของคอมโพเนนต์) */
 export type SummaryFilterKey = 'total' | 'active' | 'expired' | 'expiring_soon';

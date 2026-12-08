@@ -14,7 +14,7 @@ vi.mock('../../../../../context/AuthContext', () => ({
 }));
 
 import { SeatsCard } from './SeatsCard';
-import type { SubscriptionBu, SubscriptionSeat } from '../../../../../types';
+import type { SubscriptionBu, SubscriptionSeat } from '@carmen/backstage-plugin-sdk/types';
 
 beforeEach(() => {
   auth.isSuperAdmin = false;

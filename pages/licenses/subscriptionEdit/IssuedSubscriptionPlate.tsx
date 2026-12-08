@@ -1,10 +1,9 @@
 import { FileText } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
-import { Card } from '../../../../../components/ui/card';
-import { cn } from '../../../../../lib/utils';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { TFunction, TKey } from '../../../../../i18n/types';
-import type { SubscriptionState, SubscriptionStatus } from '../../../../../types';
+import { Badge, Card } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { TFunction, TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { SubscriptionState, SubscriptionStatus } from '@carmen/backstage-plugin-sdk/types';
 import { IdentityRow, TermRail } from '../plate/plateParts';
 import { termLabel } from '../subscriptionCreate/SubscriptionDraftPlate';
 import { contractTerm } from '../subscriptionCreate/subscriptionTerm';

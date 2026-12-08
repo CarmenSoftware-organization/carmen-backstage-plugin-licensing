@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TKey } from '../../../../i18n/types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 
 export type LicenseTabId = 'quota' | 'seats' | 'subscriptions';
 

@@ -1,20 +1,29 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CreditCard, Plus, RefreshCw } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
-import { EmptyState } from '../../../../../components/EmptyState';
-import { TableSkeleton } from '../../../../../components/TableSkeleton';
-import { AuditMeta } from '../../../../../components/AuditMeta';
-import { LicenseCoverageBar } from '../../../../../shared/tenancy/licenses/LicenseCoverageBar';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  TableSkeleton,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import { latestActor } from '@carmen/backstage-plugin-sdk/utils';
+import {
+  LicenseCoverageBar,
+  fmtDate,
+  daysLeft,
+  coverageWindow,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { Subscription, SubscriptionState } from '@carmen/backstage-plugin-sdk/types';
 import { isExpiringSoon } from '../../../utils/subscriptionState';
-import { latestActor } from '../../../../../utils/audit';
-import { fmtDate, daysLeft, coverageWindow } from '../../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../../context/ExpiryThresholdContext';
-import type { TKey } from '../../../../../i18n/types';
-import type { Subscription, SubscriptionState } from '../../../../../types';
 
 export interface SubscriptionSectionProps {
   clusterId: string;
