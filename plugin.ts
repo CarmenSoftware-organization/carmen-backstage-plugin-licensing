@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { KeyRound, LayoutGrid, Tags, Inbox, HardDrive } from 'lucide-react';
+import { KeyRound, LayoutGrid, Tags, Inbox } from 'lucide-react';
 import { SEAT_CONFIG, BU_QUOTA_CONFIG, INTERFACE_CONFIG } from './pages/licenses/licenseKindConfig';
 import { SubscriptionEditRedirect, LegacyLicenseModuleRedirect } from './redirects';
 import type { BackstagePlugin } from '@carmen/backstage-plugin-sdk';
@@ -13,7 +13,6 @@ const ClusterLicenseDetail = lazy(() => import('./pages/licenses/ClusterLicenseD
 const SubscriptionForm = lazy(() => import('./pages/licenses/SubscriptionForm'));
 const LicensePurchaseForm = lazy(() => import('./pages/licenses/LicensePurchaseForm'));
 const StorageLicenseForm = lazy(() => import('./pages/licenses/StorageLicenseForm'));
-const StorageUsageList = lazy(() => import('./pages/licenses/StorageUsageList'));
 const LicenseCatalog = lazy(() => import('./pages/LicenseCatalog'));
 const LicenseFeatureGroupEdit = lazy(() => import('./pages/LicenseFeatureGroupEdit'));
 const LicenseIntakeManagement = lazy(() => import('./pages/LicenseIntakeManagement'));
@@ -22,7 +21,7 @@ const LicenseIntakeDetail = lazy(() => import('./pages/LicenseIntakeDetail'));
 const plugin: BackstagePlugin = {
   id: 'licensing',
   name: 'Licensing',
-  version: '1.0.1',
+  version: '1.1.0',
   routes: [
     {
       path: '/licenses',
@@ -105,12 +104,6 @@ const plugin: BackstagePlugin = {
       feature: 'licenses',
     },
     {
-      path: '/storage-usage',
-      component: StorageUsageList,
-      requiredPermission: 'storage_quota.read',
-      widePermission: true,
-    },
-    {
       path: '/license-features',
       component: LicenseCatalog,
       props: { tab: 'features' },
@@ -169,7 +162,6 @@ const plugin: BackstagePlugin = {
     { path: '/license-modules', labelKey: 'nav.licenseFeatureGroups', icon: LayoutGrid, permission: 'license_feature_group.read', groupKey: 'navGroup.licenseManagement', feature: 'license_feature_groups', order: 20 },
     { path: '/license-features', labelKey: 'nav.licenseFeatures', icon: Tags, permission: 'license_feature.read', groupKey: 'navGroup.licenseManagement', feature: 'license_features', order: 30 },
     { path: '/license-intakes', labelKey: 'nav.licenseIntakes', icon: Inbox, permission: 'subscription.read', groupKey: 'navGroup.licenseManagement', feature: 'license_intakes', countKey: 'licenseIntakesPending', order: 40 },
-    { path: '/storage-usage', labelKey: 'nav.storageUsage', icon: HardDrive, permission: 'storage_quota.read', widePermission: true, groupKey: 'navGroup.licenseManagement', order: 50 },
   ],
   features: [
     { key: 'licenses', labelKey: 'nav.licenses', groupKey: 'navGroup.licenseManagement', defaultState: 'active', order: 10 },

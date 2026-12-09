@@ -41,7 +41,6 @@ Then register it in the host's `src/plugins/bundled.ts` (and its `i18n` in `bund
 - `/licenses/interface/:id/edit`
 - `/licenses/storage/new`
 - `/licenses/storage/:id/edit`
-- `/storage-usage`
 - `/license-features`
 - `/license-modules`
 - `/license-modules/new`
@@ -62,3 +61,5 @@ This repo does not build or test on its own. Work inside the host's submodule fo
 first, then commit the new submodule pointer in the host.
 
 Rules for plugins: see `src/plugins/README.md` in the host.
+
+Storage Usage (`/storage-usage`) moved to its own plugin, `carmen-backstage-plugin-storage-usage`, in 1.1.0.
